@@ -1,0 +1,229 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#06b6d4;
+  --muted:#94a3b8;
+  --glass: rgba(255,255,255,0.03);
+  --success:#16a34a;
+  --danger:#ef4444;
+
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* Global */
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#071022 0%, #07192a 60%);
+  color:#e6eef6;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.app{ width:100%; max-width:1100px; }
+
+/* Header */
+header{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),#60a5fa);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#021124;
+}
+
+h1{
+  font-size:18px;
+  margin:0;
+}
+
+p.lead{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Layout */
+.grid{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  gap:18px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:0 6px 20px rgba(2,6,23,0.6);
+}
+
+/* Perfil */
+.profile{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.avatar{
+  width:48px;
+  height:48px;
+  border-radius:8px;
+  background:linear-gradient(180deg,#e6eef6 0,#cfeefc 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#021124;
+  font-weight:700;
+}
+
+.balance{ font-size:14px; color:var(--muted); }
+.big-balance{ font-size:28px; margin-top:6px; }
+
+/* Formulário */
+form.transaction{
+  display:grid;
+  gap:8px;
+}
+
+label{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* CORREÇÃO DOS INPUTS E SELECTS */
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #0f1a2c;      /* Fundo escuro fixo */
+  color: #e6eef6;           /* Texto claro */
+  appearance: none;         /* Remove estilo padrão do select */
+}
+
+select option{
+  background: #0f1a2c;      /* Fundo igual ao da caixa */
+  color: #e6eef6;
+}
+
+/* fileiras/colunas */
+.row{
+  display:flex;
+  gap:8px;
+}
+.col{ flex:1; }
+
+/* Botões */
+button{
+  background:linear-gradient(90deg,var(--accent),#60a5fa);
+  border:0;
+  padding:10px 12px;
+  border-radius:8px;
+  color:#021124;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);
+}
+
+/* Listas */
+.list{
+  margin-top:12px;
+  max-height:300px;
+  overflow:auto;
+}
+
+.txn{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);
+}
+
+.chip{
+  padding:6px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.03);
+  font-size:12px;
+}
+
+.amount{ font-weight:700; }
+.amount.in{ color:var(--success); }
+.amount.out{ color:var(--danger); }
+
+/* Gráficos */
+.top-row{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.chart-wrap{
+  height:260px;
+  padding:12px;
+}
+
+canvas{
+  width:100%;
+  height:100%;
+}
+
+/* Resumo */
+.summary{
+  display:flex;
+  gap:12px;
+}
+
+.summary .item{
+  flex:1;
+  padding:12px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.02);
+}
+
+.summary .value{
+  font-size:20px;
+  font-weight:700;
+}
+
+/* Rodapé */
+footer{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+/* Responsivo */
+@media (max-width:900px){
+  .grid{ grid-template-columns:1fr; }
+}
